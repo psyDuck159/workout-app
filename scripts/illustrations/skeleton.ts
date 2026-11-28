@@ -215,18 +215,23 @@ function renderProp(prop: Prop, sk: Skeleton): string {
   }
 }
 
+// SVG tự vẽ nền và đổi màu nền cùng lúc với màu người, để luôn tương phản
+// dù trang bao ngoài sáng hay tối (<img> theo chế độ màu của hệ điều hành, không theo trang).
 const STYLE = `
+.bg{fill:#f4f4f5}
 .fig{stroke:#1f2937;fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
-.far{stroke:#9ca3af}
+.far{stroke:#7c8594}
 .head{fill:#1f2937}
 .prop{stroke:#94a3b8;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .prop-fill{fill:#94a3b8}
 .floor{stroke:#cbd5e1;stroke-width:2}
-.band{stroke:#f97316;stroke-width:3;stroke-linecap:round}
-.towel{stroke:#0ea5e9;stroke-width:4;stroke-linecap:round}
+.band{stroke:#ea580c;stroke-width:3;stroke-linecap:round}
+.towel{stroke:#0284c7;stroke-width:4;stroke-linecap:round}
 @media (prefers-color-scheme:dark){
-.fig{stroke:#f3f4f6}.far{stroke:#6b7280}.head{fill:#f3f4f6}
-.prop{stroke:#64748b}.prop-fill{fill:#64748b}.floor{stroke:#475569}
+.bg{fill:#27272a}
+.fig{stroke:#f3f4f6}.far{stroke:#9ca3af}.head{fill:#f3f4f6}
+.prop{stroke:#71717a}.prop-fill{fill:#71717a}.floor{stroke:#52525b}
+.band{stroke:#fb923c}.towel{stroke:#38bdf8}
 }`.replace(/\n/g, "");
 
 export function renderPose(pose: Pose, title: string): string {
@@ -260,6 +265,6 @@ export function renderPose(pose: Pose, title: string): string {
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CANVAS.width} ${CANVAS.height}" role="img">` +
-    `<title>${title}</title><style>${STYLE}</style>${body.join("")}</svg>\n`
+    `<title>${title}</title><style>${STYLE}</style><rect class="bg" width="${CANVAS.width}" height="${CANVAS.height}"/>${body.join("")}</svg>\n`
   );
 }
