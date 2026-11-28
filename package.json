@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build:static": "cross-env STATIC_EXPORT=1 next build --turbopack",
+    "ui:shots": "tsx scripts/ui-shots.ts",
     "validate:content": "tsx scripts/validate-content.ts",
     "prebuild": "npm run validate:content && tsx scripts/build-sw.ts",
     "prebuild:static": "npm run validate:content && tsx scripts/build-sw.ts",
